@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Load a backup into the local MongoDB, replacing what is there.
 # Usage: mongodb/load-local.sh [FILE]     (no FILE = the newest backup)
+# shellcheck source=lib/mongodb.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/mongodb.sh"
 
 [[ $# -le 1 ]] || die "usage: mongodb/load-local.sh [FILE]"

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Put a backup back into the MongoDB named in config.env.
 # Usage: mongodb/restore.sh FILE [--drop]
+# shellcheck source=lib/mongodb.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/mongodb.sh"
 
 file=${1:-}

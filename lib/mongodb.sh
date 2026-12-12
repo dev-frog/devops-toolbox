@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Shared by the scripts in mongodb/; not run directly.
 set -euo pipefail
 umask 077
@@ -15,9 +16,6 @@ source "$CONFIG"
 : "${MONGO_USER:=}" "${MONGO_PASSWORD:=}" "${MONGO_DB:=}" "${BACKUP_DIR:=$HOME/mongodb-backups}"
 [[ $VPS_SSH != *YOUR_VPS_IP* ]] || die "set your real VPS address in $CONFIG"
 [[ $KEEP =~ ^[1-9][0-9]*$ ]] || die "KEEP must be a whole number, 1 or more"
-
-# Quote one argument so any remote POSIX shell reads it literally.
-sq() { printf "'%s'" "${1//\'/\'\\\'\'}"; }
 
 # Runs inside the container as: sh -c SCRIPT sh AUTH_DB TOOL [ARGS...]
 # The first two stdin lines are user and password; the tool gets the rest.

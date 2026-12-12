@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Copy the VPS MongoDB to this computer as one compressed, verified file.
+# shellcheck source=lib/mongodb.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/mongodb.sh"
 
 mkdir -p "$BACKUP_DIR"

@@ -1,6 +1,8 @@
+# shellcheck shell=bash
 # Local Docker helpers shared by the other scripts; not run directly.
 
-die() { echo "ERROR: $*" >&2; exit 1; }
+# shellcheck source=lib/common.sh
+source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
 # Install Docker if needed, and start it now and on every boot.
 install_docker() {

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # One-time setup: install Docker on this computer and start a local MongoDB.
 # Safe to run again. It changes nothing on the VPS.
+# shellcheck source=lib/mongodb.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/mongodb.sh"
 
 # 1. Install and start Docker
