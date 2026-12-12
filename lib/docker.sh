@@ -19,7 +19,7 @@ install_docker() {
 
 # Local docker, through sudo when this user can't reach it directly.
 find_local_docker() {
-  command -v docker >/dev/null || die "Docker is not installed here: run mongodb/setup-local.sh or redis/redis.sh start first"
+  command -v docker >/dev/null || die "Docker is not installed here: run docker/setup.sh first"
   if docker info >/dev/null 2>&1; then
     LOCAL_DOCKER=(docker)
   else

@@ -4,6 +4,7 @@ Small Bash scripts for running and backing up self-hosted services with Docker.
 
 | Tool | What it does |
 | --- | --- |
+| [Docker](#docker) | Install Docker with Compose and Buildx, and check that it works |
 | [MongoDB](#mongodb) | Back up a MongoDB container on a VPS over SSH, and keep a local copy you can query |
 | [Redis](#redis) | Run a local Redis server with one command |
 
@@ -12,8 +13,8 @@ Small Bash scripts for running and backing up self-hosted services with Docker.
 **Your computer**
 
 - Linux with Bash 4.4 or newer, plus `ssh`, `gzip` and `flock`
-- Docker, for the local MongoDB and Redis. On Arch Linux the scripts install it
-  for you. On other systems, [install it first](https://docs.docker.com/engine/install/).
+- Docker, for the local MongoDB and Redis. On Arch Linux, `docker/setup.sh`
+  installs it. On other systems, [install it first](https://docs.docker.com/engine/install/).
   `mongodb/backup.sh` and `mongodb/restore.sh` work without it.
 
 **Your VPS** (MongoDB scripts only)
@@ -41,6 +42,25 @@ Set at least these two values:
 | `MONGO_CONTAINER` | `mongodb` | Container name, from `docker ps` on the VPS |
 
 Redis needs no config.
+
+## Docker
+
+```bash
+docker/setup.sh
+```
+
+This installs Docker, Compose and Buildx (Arch Linux only), starts Docker now and
+on every boot, and runs a small test container. It is safe to run again.
+
+Docker commands need `sudo` by default. To run them without it:
+
+```bash
+docker/setup.sh --no-sudo
+```
+
+This adds your user to the `docker` group, after asking you. Any program running
+as your user can then get full root access through Docker, so only do this on a
+computer you trust.
 
 ## MongoDB
 
@@ -146,6 +166,7 @@ All settings live in `config.env`.
 ## Project layout
 
 ```
+docker/              Docker setup
 mongodb/             MongoDB scripts
 redis/               Redis script
 lib/                 Shared code, not run directly
