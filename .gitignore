@@ -1,0 +1,11 @@
+# Real settings and secrets
+*.env
+*.pem
+*.key
+id_*
+
+# Database dumps
+*.archive.gz
+*.partial
+*.rdb
+*.aof
